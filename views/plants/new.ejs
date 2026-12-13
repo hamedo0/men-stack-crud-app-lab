@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add a Plant</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<%- include('../partials/nav.ejs') %>
+  <h1>Add a Plant</h1>
+
+  <form action="/plants" method="POST">
+    <label for="name">Plant name:</label>
+    <input type="text" id="name" name="name" required><br><br>
+
+    <label for="description">Description:</label>
+    <textarea id="description" name="description" required></textarea><br><br>
+
+    <label for="image">Image URL:</label>
+    <input type="url" id="image" name="image"><br><br>
+
+    <label for="is-watered">
+      <input type="checkbox" id="is-watered" name="isWatered">
+      Watered recently?
+    </label><br><br>
+
+    <button type="submit">Add Plant</button>
+  </form>
+</body>
+</html>

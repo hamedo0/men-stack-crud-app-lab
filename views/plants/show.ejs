@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= plant.name %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<%- include('../partials/nav.ejs') %>
+  <h1><%= plant.name %></h1>
+  <p><%= plant.description %></p>
+
+  <% if (plant.image) { %>
+    <img class="plant-photo" src="<%= plant.image %>" alt="<%= plant.name %>">
+  <% } %>
+
+  <% if (plant.isWatered) { %>
+    <p>This plant has been watered.</p>
+  <% } else { %>
+    <p>This plant needs water.</p>
+  <% } %>
+
+  <a href="/plants/<%= plant._id %>/edit">Edit Plant</a><br><br>
+
+  <form action="/plants/<%= plant._id %>?_method=DELETE" method="POST">
+    <button class="delete-button" type="submit">Delete Plant</button>
+  </form><br>
+
+  <a href="/plants">Back to All Plants</a>
+</body>
+</html>

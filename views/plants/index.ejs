@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Plants</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<%- include('../partials/nav.ejs') %>
+  <h1>All Plants</h1>
+
+  <% if (plants.length === 0) { %>
+    <p>No plants yet. <a href="/plants/new">Add your first plant!</a></p>
+  <% } %>
+
+  <% plants.forEach((plant) => { %>
+    <% if (plant.image) { %>
+      <img src="<%= plant.image %>" alt="<%= plant.name %>">
+    <% } %>
+    <h2><a href="/plants/<%= plant._id %>"><%= plant.name %></a></h2>
+  <% }) %>
+</body>
+</html>

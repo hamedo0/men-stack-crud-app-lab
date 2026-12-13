@@ -1,0 +1,22 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 24px;
+}
+
+nav a {
+  margin-right: 12px;
+}
+
+.plant-photo {
+  width: 360px;
+  height: 260px;
+  object-fit: cover;
+}
+
+.delete-button {
+  background: #a33131;
+  color: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  cursor: pointer;
+}
